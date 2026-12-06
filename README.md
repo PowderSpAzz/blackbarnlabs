@@ -12,15 +12,21 @@ Site for [blackbarnlabs.com](https://blackbarnlabs.com). Static HTML, CSS, and a
 ├── products/<product>/        Product pages (in development) with notify-me forms
 ├── apps/index.html            Apps page
 ├── log/index.html, feed.xml   Build log + RSS (drafts stay out of the feed and sitemap)
+├── log/<thread>/index.html    Idea threads (rosie, sentry-turret, mycelium, openbci, greenhouse-capsule) with comments
 ├── notify/{thanks,sorry}/     No-JS result pages for the notify-me form (noindex)
+├── comments/{thanks,sorry}/   No-JS result pages for the comment form (noindex)
+├── admin/comments/            Chris's comment queue (noindex; useless without the secret token)
 ├── css/styles.css
 ├── js/main.js
 ├── js/rosie.js                Rosie chat widget
 ├── js/notify.js               Notify-me form (progressive enhancement)
+├── js/comments.js             Draws approved comments + the comment form
+├── js/comments-admin.js       The comment queue page
 ├── assets/                    logo.png (nav/widget mark), poster.jpg, og.jpg, favicons
 ├── src/worker.js              Worker: /api/rosie, /api/notify + static assets
 ├── src/notify.js              /api/notify handler (D1 binding NOTIFY_DB)
-├── migrations/                D1 schema for notify-me signups (not served)
+├── src/comments.js            /api/comments + /api/admin/comments handlers (same D1 binding)
+├── migrations/                D1 schema: notify-me signups, log comments (not served)
 ├── src/porch-prompt.js        Rosie's porch system prompt
 ├── _headers                   Security headers, incl. Content-Security-Policy
 ├── _redirects
@@ -78,3 +84,20 @@ Until KV is bound, slips show in **Workers → Logs** as `[BENCH]`. Optional lat
 The product pages post to `POST /api/notify`, which stores `{email, product, ts}` in a Cloudflare D1 database bound as `NOTIFY_DB` (schema in `migrations/`). Until that binding exists, the endpoint answers `503` and the form says signups aren't switched on yet. Nothing sends email.
 
 Binding `NOTIFY_DB` and publishing the matching `/privacy/` section must happen together. Don't bind it without the privacy update.
+
+## Idea-thread comments (`/api/comments`)
+
+Each page under `/log/<thread>/` has a comment form. Comments land in D1 (`NOTIFY_DB`, table `log_comments`, `migrations/0002_log_comments.sql`) as **pending**. Nothing is public until Chris approves it.
+
+- **Public read:** `GET /api/comments?thread=<slug>` returns approved comments only. `js/comments.js` draws them with `textContent`.
+- **Public write:** `POST /api/comments` (name 1–40, comment 2–1500). Same-origin only, hidden honeypot field, 3 tries per connection per 10 minutes (in memory, nothing saved), at most two links, and it pauses when 100 comments are waiting. Waiting and rejected comments are deleted after 90 days.
+- **Moderation:** open `/admin/comments/` and paste the admin token. Approve, reject, delete, or reply as Chris (replies appear indented under the comment).
+- **Secret:** `COMMENTS_ADMIN_TOKEN` (at least 24 random characters) as a Worker secret (Settings → Variables and secrets). Without it the admin API answers 503.
+- **Adding a thread:** add the slug to `LOG_THREADS` in `src/comments.js` and to the `CHECK` in a *new* migration.
+
+Publishing order (don't skip): apply the migration, set the secret, merge to `main` (the `/privacy/` comments section ships in the same commit). Until the migration exists the pages say comments "aren't switched on yet" and hide the form.
+
+```bash
+npx wrangler d1 migrations apply blackbarnlabs-notify --remote   # once, on purpose
+npx wrangler secret put COMMENTS_ADMIN_TOKEN                     # on the deployed Worker
+```

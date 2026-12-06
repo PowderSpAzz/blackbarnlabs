@@ -1,11 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>BlackBarn Labs build log</title>
+    <title>BlackBarn Labs log</title>
     <link>https://blackbarnlabs.com/log/</link>
     <atom:link href="https://blackbarnlabs.com/log/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Notes from the barn: what we built, what we tested, and what broke. BlackBarn Labs, Indiana.</description>
+    <description>Ideas and notes from the barn at BlackBarn Labs, Indiana.</description>
     <language>en-us</language>
+    <item>
+      <title>A Starship-scale greenhouse</title>
+      <link>https://blackbarnlabs.com/log/greenhouse-capsule/</link>
+      <guid isPermaLink="true">https://blackbarnlabs.com/log/greenhouse-capsule/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A Starship-scale greenhouse capsule, and a farm that doubles as a place to find out what it takes to grow food on the Moon.</description>
+    </item>
+    <item>
+      <title>Steering by thinking</title>
+      <link>https://blackbarnlabs.com/log/openbci/</link>
+      <guid isPermaLink="true">https://blackbarnlabs.com/log/openbci/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>I've been recording with an OpenBCI Ganglion, chasing motor imagery: the signal your brain makes when you imagine moving. Hobby research, not a medical device.</description>
+    </item>
+    <item>
+      <title>Mycelium for orbit</title>
+      <link>https://blackbarnlabs.com/log/mycelium/</link>
+      <guid isPermaLink="true">https://blackbarnlabs.com/log/mycelium/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>This is the project I most want to see fly. It's a fungus project with a space bent, and it ties into everything else going on out here.</description>
+    </item>
+    <item>
+      <title>The Coon De-Turret: keeping the coop safe</title>
+      <link>https://blackbarnlabs.com/log/sentry-turret/</link>
+      <guid isPermaLink="true">https://blackbarnlabs.com/log/sentry-turret/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>The Coon De-Turret started as raccoon defense for the chicken coop. The version I keep sketching is a lot more than a gadget on a post.</description>
+    </item>
+    <item>
+      <title>Rosie, in two halves</title>
+      <link>https://blackbarnlabs.com/log/rosie/</link>
+      <guid isPermaLink="true">https://blackbarnlabs.com/log/rosie/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Rosie is an AI companion that runs offline, built as two hemispheres that work together. I keep finding new places on the farm to put her.</description>
+    </item>
     <!-- Add one <item> per PUBLISHED post, newest first. Drafts never go here.
     <item>
       <title>Saltwater battery cell tests</title>

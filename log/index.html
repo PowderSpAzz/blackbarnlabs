@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Build log · BlackBarn Labs</title>
-  <meta name="description" content="The BlackBarn Labs build log: notes from an Indiana farm-and-homestead hardware lab on what we built, what we tested and what broke.">
+  <title>The log · BlackBarn Labs</title>
+  <meta name="description" content="Ideas from the barn at BlackBarn Labs in Indiana: Rosie, the Sentry Turret, mycelium for orbit, brain-computer interfaces and a Starship-scale greenhouse. Join the threads.">
   <meta name="theme-color" content="#050309">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://blackbarnlabs.com/log/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BlackBarn Labs">
-  <meta property="og:title" content="BlackBarn Labs build log">
-  <meta property="og:description" content="The BlackBarn Labs build log: notes from an Indiana farm-and-homestead hardware lab on what we built, what we tested and what broke.">
+  <meta property="og:title" content="The log">
+  <meta property="og:description" content="Ideas from the barn at BlackBarn Labs in Indiana: Rosie, the Sentry Turret, mycelium for orbit, brain-computer interfaces and a Starship-scale greenhouse. Join the threads.">
   <meta property="og:url" content="https://blackbarnlabs.com/log/">
   <meta property="og:image" content="https://blackbarnlabs.com/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BlackBarn Labs build log">
-  <meta name="twitter:description" content="The BlackBarn Labs build log: notes from an Indiana farm-and-homestead hardware lab on what we built, what we tested and what broke.">
+  <meta name="twitter:title" content="The log">
+  <meta name="twitter:description" content="Ideas from the barn at BlackBarn Labs in Indiana: Rosie, the Sentry Turret, mycelium for orbit, brain-computer interfaces and a Starship-scale greenhouse. Join the threads.">
   <meta name="twitter:image" content="https://blackbarnlabs.com/assets/og.jpg">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -31,17 +31,18 @@
   <link rel="stylesheet" href="/css/styles.css">
   <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "BlackBarn Labs build log",
-    "url": "https://blackbarnlabs.com/log/",
-    "publisher": {
-      "@type": "Organization",
-      "@id": "https://blackbarnlabs.com/#org",
-      "name": "BlackBarn Labs",
-      "url": "https://blackbarnlabs.com/"
-    }
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "BlackBarn Labs log",
+  "url": "https://blackbarnlabs.com/log/",
+  "description": "Ideas from the barn at BlackBarn Labs in Indiana: Rosie, the Sentry Turret, mycelium for orbit, brain-computer interfaces and a Starship-scale greenhouse. Join the threads.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://blackbarnlabs.com/#org",
+    "name": "BlackBarn Labs",
+    "url": "https://blackbarnlabs.com/"
   }
+}
   </script>
 
 </head>
@@ -70,18 +71,42 @@
 
   <main id="main">
     <div class="wrap page">
-        <p class="crumbs"><a href="/">Home</a> / Build log</p>
-      <p class="kicker">From the bench</p>
-      <h1 class="page-title">Build log</h1>
-      <p class="lede">Notes from the barn: what we built, what we tested, and what broke. Follow along with the <a class="go" href="/log/feed.xml">RSS feed</a>.</p>
-      <p class="lede placeholder" data-placeholder="log-intro">Optional: one or two lines from Chris about what the log will cover.</p>
-      <!-- POSTS: add one <li> per published post, newest first, and add a matching <item> to /log/feed.xml
-           and a <url> to /sitemap.xml. Drafts stay out of all three.
-      <li><time datetime="2026-11-20">Nov 20, 2026</time><div><h3><a href="/log/2026-11-saltwater-cells/">Saltwater battery cell tests</a></h3><p>One-line summary.</p></div></li>
-      -->
-      <ol class="log-list">
-        <li><span class="when">No posts yet</span><div><p>The first entries are being written.</p></div></li>
+      <p class="crumbs"><a href="/">Home</a> / Log</p>
+      <p class="kicker">Ideas from the barn</p>
+      <h1 class="page-title">The log</h1>
+      <p class="lede">This is where I think out loud. There's always something floating around in my head between the barn, the bench and the greenhouse, and most of it isn't finished. Some of it might never work. I'd rather get it out where people can poke at it.</p>
+      <p class="lede">Pick a thread, see what I'm chewing on, and tell me what I'm missing. Finished build write-ups will land here too. Or follow along with the <a class="go" href="/log/feed.xml">RSS feed</a>.</p>
+
+      <ol class="thread-list" aria-label="Idea threads">
+        <li><a class="thread-link" href="/log/rosie/">
+          <span class="thread-idx">01</span>
+          <span class="thread-main"><span class="thread-title">Rosie, in two halves</span><span class="thread-blurb">An offline AI companion built as two hemispheres, and the jobs I keep finding for her around the farm.</span></span>
+          <span class="thread-meta"><span data-comment-count="rosie">Join the thread</span><span class="open">Open</span></span>
+        </a></li>
+        <li><a class="thread-link" href="/log/sentry-turret/">
+          <span class="thread-idx">02</span>
+          <span class="thread-main"><span class="thread-title">The Coon De-Turret: keeping the coop safe</span><span class="thread-blurb">The Coon De-Turret: a 360&deg; lidar turret for the chicken coop, and the sensor network I'd like to grow around it.</span></span>
+          <span class="thread-meta"><span data-comment-count="sentry-turret">Join the thread</span><span class="open">Open</span></span>
+        </a></li>
+        <li><a class="thread-link" href="/log/mycelium/">
+          <span class="thread-idx">03</span>
+          <span class="thread-main"><span class="thread-title">Mycelium for orbit</span><span class="thread-blurb">A space-oriented fungus project I'd like to fly someday, tied to the greenhouse capsule.</span></span>
+          <span class="thread-meta"><span data-comment-count="mycelium">Join the thread</span><span class="open">Open</span></span>
+        </a></li>
+        <li><a class="thread-link" href="/log/openbci/">
+          <span class="thread-idx">04</span>
+          <span class="thread-main"><span class="thread-title">Steering by thinking</span><span class="thread-blurb">Motor-imagery brain-computer interface experiments with an OpenBCI Ganglion.</span></span>
+          <span class="thread-meta"><span data-comment-count="openbci">Join the thread</span><span class="open">Open</span></span>
+        </a></li>
+        <li><a class="thread-link" href="/log/greenhouse-capsule/">
+          <span class="thread-idx">05</span>
+          <span class="thread-main"><span class="thread-title">A Starship-scale greenhouse</span><span class="thread-blurb">A 25 ft capsule prototype with pulley-deployed ribs, and the farm as a moon-base testbed.</span></span>
+          <span class="thread-meta"><span data-comment-count="greenhouse-capsule">Join the thread</span><span class="open">Open</span></span>
+        </a></li>
       </ol>
+      <p class="fine board-note">Every thread is open for comments. I read each one before it goes up, which keeps the spam out. No account needed, and I don&rsquo;t ask for your email. <a href="/privacy/#comments">How comments are handled</a>.</p>
+      <!-- BUILD WRITE-UPS: when a finished post is ready, add a section here, a matching <item> in /log/feed.xml
+           and a <url> in /sitemap.xml. Drafts stay out of all three. -->
     </div>
   </main>
 
@@ -95,5 +120,6 @@
   </footer>
 
   <script src="/js/main.js"></script>
+  <script src="/js/comments.js"></script>
 </body>
 </html>
