@@ -28,3 +28,10 @@
 
 /notify/*
   X-Robots-Tag: noindex
+
+/comments/*
+  X-Robots-Tag: noindex
+
+/admin/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

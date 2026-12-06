@@ -2,11 +2,14 @@
  * BlackBarn Labs worker.
  * POST /api/rosie — public PORCH (xAI Grok). Wall brain stays on the iMac.
  * POST /api/notify — notify-me signups (D1 binding NOTIFY_DB; 503 until bound).
+ * /api/comments — idea-thread comments (same D1 binding; held for approval).
+ * /api/admin/comments — Chris-only moderation (secret COMMENTS_ADMIN_TOKEN).
  * Everything else — static assets.
  */
 
 import { PORCH_SYSTEM } from "./porch-prompt.js";
 import { handleNotify } from "./notify.js";
+import { handleComments, handleCommentsAdmin } from "./comments.js";
 
 const BLOCKED =
   /\b(arm\s|nudge|peek|open book|housekeeping|hemi |welfare|relay|lab write|sudo|password|token|192\.168)\b/i;
@@ -235,6 +238,10 @@ export default {
       response = await handleRosie(request, env);
     } else if (url.pathname === "/api/notify") {
       response = await handleNotify(request, env, json);
+    } else if (url.pathname === "/api/comments") {
+      response = await handleComments(request, env, json);
+    } else if (url.pathname === "/api/admin/comments") {
+      response = await handleCommentsAdmin(request, env, json);
     } else if (url.pathname === "/api/rosie") {
       response = json({ ok: true, service: "rosie-porch", porch: Boolean(env.XAI_API_KEY) });
     } else {
